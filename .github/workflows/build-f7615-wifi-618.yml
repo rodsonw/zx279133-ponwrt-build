@@ -96,7 +96,7 @@ jobs:
           s = s.replace("# CONFIG_PCI is not set", "CONFIG_PCI=y")
           if "CONFIG_PCI_MSI_IRQ_DOMAIN" not in s:
               s += "\nCONFIG_PCI_MSI_IRQ_DOMAIN=y\nCONFIG_PCIE_ZX279133_HOST=y\n"
-          s += "\nCONFIG_CFG80211=m\nCONFIG_MAC80211=m\nCONFIG_MT7915E=y\n"
+          s += "\nCONFIG_CFG80211=m\nCONFIG_MAC80211=m\nCONFIG_MT7915E=y\nCONFIG_CRYPTO_LIB_ARC4=m\n"
           import re
           s = re.sub(r'^CONFIG_(NF_FLOW_TABLE|NF_FLOW_TABLE_INET|NFT_FLOW_OFFLOAD)=.*$', r'# CONFIG_\1 is not set', s, flags=re.M)
           open(p, "w").write(s)
